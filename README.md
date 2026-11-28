@@ -90,7 +90,7 @@ The risk numbers are yours to set. The kit shows them and sizes the example cont
 
 ## The bull/bear debate add-on
 
-The dashboard has a slot for a daily debate: two AI analysts argue the bull and bear case from this page's data, trade rebuttals, and a judge picks a side and publishes ideas with a trigger, target and stop. That part is a separate paid add-on. The core here is free and complete without it.
+The dashboard has a slot for a daily debate: two AI analysts argue the bull and bear case from this page's data, trade rebuttals, and a judge picks a side and publishes ideas with a trigger, target and stop. That part is a separate paid add-on: [Trading Command Center Pro](https://whop.com/command-center-trades/trading-command-center-pro). The core here is free and complete without it.
 
 If you write your own, save it as `out/<TICKER>/debate.json` and the dashboard will show it. The page reads these fields: `session_date`, `verdict`, `confidence`, `ideas` (each with `label`, `side`, `structure`, `expiry`, `trigger`, `target`, `stop`, `conviction`, `thesis`, and optionally `premium`), `judge`, `bull_case`, `bear_case`, `transcript`, `model` and `generated_at`.
 

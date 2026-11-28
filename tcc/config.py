@@ -20,7 +20,7 @@ DEFAULTS = {
         "strike_window_pct": 10,          # strikes within this % of the price are used
         "risk_free_rate": 0.04,
     },
-    "pro_url": "",                        # optional link shown where the debate would appear
+    "pro_url": "https://whop.com/command-center-trades/trading-command-center-pro",  # link shown where the debate would appear; set to "" to hide it
 }
 
 
