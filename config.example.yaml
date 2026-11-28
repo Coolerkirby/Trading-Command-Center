@@ -1,0 +1,15 @@
+# Copy this file to config.yaml and edit it.
+
+ticker: AAPL                    # any US stock or ETF symbol
+timezone: America/New_York      # how times are shown, e.g. America/Chicago
+opening_range_minutes: 30       # 5 to 120, in steps of 5
+
+risk:                           # your own numbers; shown on the dashboard
+  premium_cap_per_trade: 300    # most premium one idea may hold ($)
+  daily_stop: 300               # stop for the day at this realized loss ($)
+  account_floor: 1000           # no new trades below this account value ($)
+
+options:
+  max_expiries: 6               # how many expiries to read
+  strike_window_pct: 10         # strikes within this % of the price are used
+  risk_free_rate: 0.04
