@@ -70,6 +70,7 @@ def test_snapshot_renders_without_network():
     assert lv["opening_range"]["ends"] == "09:00"          # shown in the display timezone
     opt = options.build(data["chains"], lv["spot"], now)
     assert opt["available"] and opt["term"][0]["atm_strike"] == 105.0
+    assert opt["quotes"][0]["expiry"] == "2026-03-06" and opt["quotes"][0]["strikes"][0]["call_mid"] == 1.1
     risk = {"premium_cap_per_trade": 300, "daily_stop": 300, "account_floor": 1000}
     pl = plan.build(lv, opt, data["chains"], risk, now)
     bull = pl["setups"][0]
@@ -81,6 +82,7 @@ def test_snapshot_renders_without_network():
     assert "TEST" in page and "Bull setup" in page and "<svg" in page
     debate = {"session_date": lv["session_date"], "verdict": "bull", "confidence": 5, "judge": "<b>x</b>",
               "ideas": [{"label": "primary", "side": "bull", "structure": "Long 105 Call", "expiry": "2026-03-06",
-                         "trigger": 102, "target": 105, "stop": 100.5, "conviction": 5, "thesis": "t"}]}
+                         "trigger": 102, "target": 105, "stop": 100.5, "conviction": 5, "thesis": "t", "premium": 1.1}]}
     page = dashboard.render(snap, debate=debate)
     assert "Verdict" in page and "&lt;b&gt;x&lt;/b&gt;" in page       # debate text is escaped
+    assert "about $1.10" in page

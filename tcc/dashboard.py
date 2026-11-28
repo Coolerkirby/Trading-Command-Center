@@ -235,7 +235,8 @@ def _debate_block(debate, session_date, pro_url):
         direction = idea.get("trigger_direction") or ("above" if idea.get("side") == "bull" else "below")
         trigger = f'{direction} {_p(idea.get("trigger"))}' if idea.get("trigger") is not None else "none"
         rows.append(f'<tr><td><b>{escape(str(idea.get("label", "")).capitalize())}</b><br>{escape(str(idea.get("side", "")))} · {escape(str(idea.get("conviction", "–")))}/10</td>'
-                    f'<td>{escape(str(idea.get("structure", "")))}<br>expires {escape(str(idea.get("expiry", "–")))}</td>'
+                    f'<td>{escape(str(idea.get("structure", "")))}<br>expires {escape(str(idea.get("expiry", "–")))}'
+                    + (f'<br>about ${idea["premium"]:.2f}' if isinstance(idea.get("premium"), (int, float)) else "") + '</td>'
                     f'<td class="n">{trigger}</td><td class="n">{_p(idea.get("target"))}</td><td class="n">{_p(idea.get("stop"))}</td>'
                     f'<td>{escape(str(idea.get("thesis", "")))}</td></tr>')
     says = "".join(f'<div class="say"><b>{escape(str(t.get("role", "")))} · {escape(str(t.get("round", "")))}</b>{escape(str(t.get("text", "")))}</div>'

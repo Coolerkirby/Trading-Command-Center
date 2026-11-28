@@ -62,6 +62,19 @@ def _atm(chain, spot):
             "straddle": float(_mid(call) + _mid(put))}
 
 
+def near_quotes(chain, spot, each_side=4):
+    """Bid, ask and mid for the strikes nearest the price, calls and puts side by side."""
+    calls, puts = chain["calls"].set_index("strike"), chain["puts"].set_index("strike")
+    shared = sorted(set(calls.index) & set(puts.index), key=lambda k: abs(k - spot))[:each_side * 2 + 1]
+    rows = []
+    for strike in sorted(shared):
+        call, put = calls.loc[strike], puts.loc[strike]
+        rows.append({"strike": float(strike),
+                     "call_bid": _r(float(call["bid"])), "call_ask": _r(float(call["ask"])), "call_mid": _r(float(_mid(call))),
+                     "put_bid": _r(float(put["bid"])), "put_ask": _r(float(put["ask"])), "put_mid": _r(float(_mid(put)))})
+    return rows
+
+
 def total_gex(positions, spot, rate):
     """Net dollar gamma per 1% move at a hypothetical spot."""
     total = 0.0
@@ -90,6 +103,7 @@ def build(chains, spot, now, window_pct=10, rate=0.04, max_rows=41):
         return {"available": False, "reason": "No listed options were returned for this ticker."}
 
     positions, by_strike, term = [], {}, []
+    quotes = [{"expiry": chain["expiry"], "strikes": near_quotes(chain, spot)} for chain in chains]
     call_oi = put_oi = call_volume = put_volume = 0.0
     for chain in chains:
         years = years_to_expiry(chain["expiry"], now)
@@ -114,7 +128,7 @@ def build(chains, spot, now, window_pct=10, rate=0.04, max_rows=41):
                          "expected_move": _r(atm["straddle"]), "expected_move_pct": _r(atm["straddle"] / spot * 100, 2)})
 
     if not positions:
-        return {"available": False, "reason": "The option chain has no usable open interest near the price.", "term": term}
+        return {"available": False, "reason": "The option chain has no usable open interest near the price.", "term": term, "quotes": quotes}
 
     strikes = sorted(by_strike)
     net = total_gex(positions, spot, rate)
@@ -136,4 +150,5 @@ def build(chains, spot, now, window_pct=10, rate=0.04, max_rows=41):
         "open_interest": _r(call_oi + put_oi, 0),
         "by_strike": rows,
         "term": term,
+        "quotes": quotes,
     }
